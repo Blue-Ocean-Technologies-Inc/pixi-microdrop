@@ -22,12 +22,15 @@ permissions:
   id-token: write
 jobs:
   claude:
-    # only start a job when @claude is actually mentioned
+    # only start a job when @claude is mentioned, by one of the three of us
+    # (the Console rule also limits claims.actor to the same list)
     if: |
+      contains(fromJSON('["AlexSklav", "Vigne-hub", "noorqureshi365-hash"]'), github.actor) && (
       (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||
       (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||
       (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude')) ||
       (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude')))
+      )
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
