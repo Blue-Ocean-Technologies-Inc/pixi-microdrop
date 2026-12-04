@@ -93,7 +93,12 @@ traitsui = ">=8.0.0,<9"
 redis-py = ">=6.4.0,<7"
 apscheduler = ">=3.11.3,<4"
 tqdm = ">=4.70.0,<5"
-ffmpeg = ">=8.0.1,<10"
+# GPL build without NVIDIA codecs: conda-forge numbers those builds 1xx, and
+# the CUDA ones (5xx/7xx/9xx) constrain `__cuda >=12.8`, which blocks installs
+# on older drivers. Recording uses software libx264/libx265 only; GPU encoding
+# would be a deliberate later opt-in. Capped below 9.0.2 because newer builds
+# drag icu 79 and ~30 other library bumps into win-64.
+ffmpeg = { version = ">=8.0.1,<9.0.2", build = "gpl_*_1??" }
 "svg.path" = ">=7.1,<8"
 plotly = ">=6.9.0,<7"
 dropbot = ">=1.74.4,<2"
