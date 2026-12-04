@@ -1,3 +1,9 @@
+## [v0.8.5](https://github.com/Blue-Ocean-Technologies-Inc/pixi-microdrop/releases/tag/v0.8.5) (2026-12-04)
+
+### Fix
+
+- **env**: pin ffmpeg to a build without the CUDA constraint ([`02f7a96`](https://github.com/Blue-Ocean-Technologies-Inc/pixi-microdrop/commit/02f7a9648d07f7eb3363e6375f3898c377412850))
+
 ## [v0.8.4](https://github.com/Blue-Ocean-Technologies-Inc/pixi-microdrop/releases/tag/v0.8.4) (2026-11-27)
 
 ### Fix
