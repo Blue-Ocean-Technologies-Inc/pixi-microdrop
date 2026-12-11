@@ -163,15 +163,12 @@ ipython = ">=9.16.1,<10"
 
 [tool.pixi.feature.dev.tasks]
 lint-microdrop-imports = { cmd = "lint-imports", cwd = "src" }
-
-# Disabled: CI checks out this repo without the plugin clones, so these path
-# dependencies fail `pixi install --locked` there. Uncomment this feature and
-# the `local-test` environment below (then `pixi lock`) to use it locally.
-# [tool.pixi.feature.local-dev.pypi-dependencies]
-# fluorescence_microdrop_plugin = { path = "fluorescence-microdrop-plugin-py", editable = true }
-# heater_microdrop_plugin = { path = "heater-microdrop-plugin-py", editable = true }
-# magnet_microdrop_plugin = { path = "magnet-microdrop-plugin-py", editable = true }
-# gamepad_microdrop_plugin = { path = "gamepad-microdrop-plugin-py", editable = true }
+# Plugin clones next to `src`, editable-installed outside the manifest: a path
+# dependency would have to exist on every machine that locks, CI included.
+# Run in the `test` environment (`default` carries the released magnet
+# package): `pixi run -e test microdrop-local [--device ...]`.
+link-local-plugins = "python tools/link_local_plugins.py"
+microdrop-local = { cmd = "microdrop", depends-on = ["link-local-plugins"] }
 
 # `default` stays the developer environment, so `pixi run ruff|pytest|...`,
 # CI, and the PyCharm interpreter keep working unchanged. `prod` is the lean
@@ -180,7 +177,6 @@ lint-microdrop-imports = { cmd = "lint-imports", cwd = "src" }
 [tool.pixi.environments]
 default = { features = ["plugins", "plugin-deps", "portable", "dev"], solve-group = "default" }
 test = { features = ["plugin-deps", "portable", "dev"], solve-group = "default" }
-# local-test = { features = ["plugin-deps", "portable", "dev", "local-dev"], solve-group = "default" }
 prod = { features = ["plugins", "prod-plugins", "ai"], solve-group = "default" }
 # prod without the AI stack (osam/onnxruntime), for the smaller hand-off build.
 prod-no-ai = { features = ["plugins", "prod-plugins"], solve-group = "default" }
