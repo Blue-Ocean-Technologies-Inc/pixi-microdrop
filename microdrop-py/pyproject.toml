@@ -105,6 +105,11 @@ dropbot = ">=1.74.4,<2"
 setuptools = ">=79.0.0,<85"
 paramiko = ">=5.0.0,<6"
 pandas = ">=3.0.5,<4"
+# Capped for the plots on Linux. From 3.11, drawing any text fails there
+# once Qt has loaded the system FreeType ("FT_Render_Glyph ... raster
+# overflow"); 3.11.2 still has it. Loading the conda FreeType first is no way
+# out: gst-system-pango-preload needs the system copy.
+matplotlib-base = ">=3.10.8,<3.11"
 mr-box-peripheral-board = ">=0.31.9,<0.32"
 send2trash = ">=1.8,<2"
 
