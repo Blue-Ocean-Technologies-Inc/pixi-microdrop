@@ -1,3 +1,9 @@
+## [v0.8.6](https://github.com/Blue-Ocean-Technologies-Inc/pixi-microdrop/releases/tag/v0.8.6) (2026-12-24)
+
+### Fix
+
+- **env**: name the Pi platform with pixi's subdir key ([`f2b470f`](https://github.com/Blue-Ocean-Technologies-Inc/pixi-microdrop/commit/f2b470fdcdc8cdca68e93decdc734948fb338837))
+
 ## [v0.8.5](https://github.com/Blue-Ocean-Technologies-Inc/pixi-microdrop/releases/tag/v0.8.5) (2026-12-04)
 
 ### Fix
